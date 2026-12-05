@@ -1,0 +1,17 @@
+commit e97a7e8268e0dccd0656bac4bb9995e6bc398cbf
+Author: Samir Simpson <ss9217@rit.edu>
+Date:   Fri Dec 4 22:58:26 2026 -0500
+
+    Final commit
+
+commit 04ab719bb5aebb9fafe1c0711cfaebc8afdc7c28
+Author: Samir Simpson <ss9217@rit.edu>
+Date:   Fri Dec 4 22:38:42 2026 -0500
+
+    Psum.c done documenation next
+
+commit 90926fa0e2bbbb2425995b1b8793a750ddea2065
+Author: samir-simpson <samirsimpson2007@gmail.com>
+Date:   Fri Dec 4 22:30:17 2026 -0500
+
+    Initial commit
