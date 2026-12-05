@@ -73,7 +73,7 @@ int main(int argc, char *argv[]) {
         slices[i].arr = nums;
         slices[i].start= (i * n)/ k;
         slices[i].stop = ((i + 1) * n) /k;
-        if (pthread_create(&tids[i], ULL, run_sum, &slices[i])!= 0) {
+        if (pthread_create(&tids[i], NULL, run_sum, &slices[i])!= 0) {
             for(size_t j = 0; j <started; j++) {
                 pthread_join(tids[j], NULL);
             }
@@ -104,8 +104,8 @@ int main(int argc, char *argv[]) {
 
 void *run_sum(void *p) {
     struct slice_data *s = (struct slice_data *)p;
-    longacc = 0;
-    for (size_t i = s->stat; i < s->stop; i++) {
+    long acc = 0;
+    for (size_t i = s->start; i < s->stop; i++) {
         acc+= s->arr[i];
     }
     s->cnt =s->stop - s->start;
