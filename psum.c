@@ -1,4 +1,10 @@
-
+/**
+ * @file psum.c
+ * @brief Sum standard-input integers in parallel using POSIX threads.
+ *
+ * @author Samir Simpson <ss9217@rit.edu>
+ * @course CSCI243 Hw 8
+ */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -15,8 +21,17 @@ struct slice_data {
 
 void *run_sum(void *p);
 
+/**
+ * Main function that takes values from command line to then 
+ * compute the sum in parallel using K threads.
+ *
+ * @param argc number of arguements 
+ * @param argv[] command line inputs 
+ *
+ * @return 1 if fail, 0 otherwise
+ */
 int main(int argc, char *argv[]) {
-    if (argc < 2) {
+    if (argc< 2) {
         fprintf(stderr, "usage: psum K\n");
         return 1;
     }
@@ -33,7 +48,7 @@ int main(int argc, char *argv[]) {
     while (scanf("%ld", &x) == 1) {
         if (n >= cap) {
             size_t next_cap = (cap == 0) ? 16 : cap * 2;
-            long *tmp = realloc(nums, next_cap * sizeof(long));
+            long *tmp = realloc(nums,  next_cap * sizeof(long));
             if (!tmp) {
                 free(nums);
                 return 1;
@@ -56,7 +71,7 @@ int main(int argc, char *argv[]) {
     size_t started= 0;
     for(size_t i = 0; i < k; i++) {
         slices[i].arr = nums;
-        slices[i].start = (i * n)/ k;
+        slices[i].start= (i * n)/ k;
         slices[i].stop = ((i + 1) * n) /k;
         if (pthread_create(&tids[i], ULL, run_sum, &slices[i])!= 0) {
             for(size_t j = 0; j <started; j++) {
