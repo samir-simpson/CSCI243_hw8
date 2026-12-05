@@ -102,6 +102,12 @@ int main(int argc, char *argv[]) {
     return 0;
 }
 
+/**
+ * Sum the values of the slice and store its count and sum.
+ *
+ * @param p pointer to struct slice_data 
+ * @return NULL when done
+ */
 void *run_sum(void *p) {
     struct slice_data *s = (struct slice_data *)p;
     long acc = 0;
